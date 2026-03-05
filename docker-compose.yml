@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./backend/ModaErp.Api
+      dockerfile: Dockerfile
+    container_name: modaerp-backend
+    ports:
+      - "5161:5161"
+    volumes:
+      - modaerp-data:/app
+
+  frontend:
+    build:
+      context: ./frontend/moda_erp
+      dockerfile: Dockerfile
+    container_name: modaerp-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  modaerp-data:
